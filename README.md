@@ -30,7 +30,7 @@ O arquivo `SQL-05_Lab_SQL_1_Arquivo_Unico_PT.sql` substitui os arquivos `table_c
 
 ```
 .
-├── SQL-05_Lab_SQL_1_Arquivo_Unico_PT.sql
+├── Lab_SQL_1
 └── README.md
 ```
 
@@ -40,13 +40,13 @@ O arquivo `SQL-05_Lab_SQL_1_Arquivo_Unico_PT.sql` substitui os arquivos `table_c
 2. Execute o arquivo com o comando:
 
    ```sql
-   source <caminho>\SQL-05_Lab_SQL_1_Arquivo_Unico_PT.sql
+   source <caminho>\Lab_SQL_1
    ```
 
    Exemplo:
 
    ```sql
-   source C:\Pasta Exemplo 1\Pasta Exemplo 2\SQL-05_Lab_SQL_1_Arquivo_Unico_PT.sql
+   source C:\Pasta Exemplo 1\Pasta Exemplo 2\Lab_SQL_1
    ```
 
    > Atualize o caminho de acordo com a localização do arquivo no seu dispositivo.
