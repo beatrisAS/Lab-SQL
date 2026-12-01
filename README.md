@@ -12,10 +12,10 @@ Repositório com laboratórios de SQL do **Bootcamp de Análise de Dados da Gene
 
 ```text
 .
-├── Lab_SQL_1/
-│   └── SQL-05_Lab_SQL_1_Arquivo_Unico_PT.sql
-├── Lab_SQL_2/
-│   └── SQL-08_Lab_SQL_2_Arquivo_Unico_PT.sql
+├── Lab 01/
+│   └── Lab_SQL_1.sql
+├── Lab 02/
+│   └── Lab_SQL_2.sql
 └── README.md
 ```
 
@@ -23,13 +23,13 @@ Os arquivos SQL completos incluem a preparação do banco e as tarefas. As consu
 
 ---
 
-# SQL-05 · Lab SQL 1 — GenSocial
+# SQL-05 · Lab 01 — GenSocial
 
 Laboratório de SQL do **Bootcamp de Análise de Dados da Generation Brasil**. Neste exercício, o papel é o de desenvolvedor(a) na **GenSocial**, uma empresa de mídia social, responsável por lidar com os dados dos usuários da rede. A partir de uma tabela existente, são escritas consultas SQL para **calcular, classificar, filtrar e resumir** os dados.
 
 ## 📌 Sobre o laboratório
 
-O arquivo `SQL-05_Lab_SQL_1_Arquivo_Unico_PT.sql` substitui os arquivos `table_creation.sql` e `1.sql` a `8.sql` e é dividido em duas partes:
+O arquivo `Lab_SQL_1` substitui os arquivos `table_creation.sql` e `1.sql` a `8.sql` e é dividido em duas partes:
 
 | Parte | Conteúdo |
 |---|---|
@@ -50,7 +50,7 @@ O arquivo `SQL-05_Lab_SQL_1_Arquivo_Unico_PT.sql` substitui os arquivos `table_c
 No **MySQL Command Line Client**, execute o arquivo completo:
 
 ```sql
-source /caminho/para/Lab_SQL_1/SQL-05_Lab_SQL_1_Arquivo_Unico_PT.sql;
+source /caminho/para/Lab_SQL_1/Lab_SQL_1;
 ```
 
 No Windows, use barras `/` no caminho ou escape as barras invertidas. O arquivo cria e seleciona `midia_social_db` na Parte 0.
@@ -207,13 +207,13 @@ LIMIT 3;
 
 ---
 
-# SQL-08 · Lab SQL 2 — Análise de vendas com JOIN
+# SQL-08 · Lab 02 — Análise de vendas com JOIN
 
 Neste laboratório, você trabalha com pedidos, clientes e produtos. As consultas usam `INNER JOIN` para relacionar as tabelas e funções de agregação para analisar vendas, quantidades e receitas.
 
 ## 📌 Sobre o laboratório
 
-O arquivo `SQL-08_Lab_SQL_2_Arquivo_Unico_PT.sql` está dividido em duas partes:
+O arquivo `Lab_SQL_2` está dividido em duas partes:
 
 | Parte | Conteúdo |
 |---|---|
@@ -233,7 +233,7 @@ O arquivo `SQL-08_Lab_SQL_2_Arquivo_Unico_PT.sql` está dividido em duas partes:
 No **MySQL Command Line Client**, execute o arquivo completo:
 
 ```sql
-source /caminho/para/Lab_SQL_2/SQL-08_Lab_SQL_2_Arquivo_Unico_PT.sql;
+source /caminho/para/Lab 02/Lab_SQL_2;
 ```
 
 A Parte 0 cria e seleciona o banco `vendas_lab2_db`, apaga tabelas antigas do laboratório e recria as tabelas com seus dados. Execute a preparação novamente apenas se quiser reconstruir os dados de exemplo.
