@@ -16,7 +16,7 @@ Repositório com laboratórios e avaliação de SQL do **Bootcamp de Análise de
 │   └── Lab_SQL_1.sql
 ├── Lab 02/
 │   └── Lab_SQL_2.sql
-├── Avaliacao_SQL_12/
+├── Lab 03/
 │   ├── 1.sql
 │   ├── 2.sql
 │   ├── 3.sql
@@ -245,7 +245,7 @@ No **MySQL Command Line Client**, execute o arquivo completo:
 source /caminho/para/Lab 02/Lab_SQL_2;
 ```
 
-A Parte 0 cria e seleciona o banco `vendas_lab2_db`, apaga tabelas antigas do laboratório e recria as tabelas com seus dados. Execute a preparação novamente apenas se quiser reconstruir os dados de exemplo.
+A Parte 0 cria e seleciona o banco `Lab_SQL_2_db`, apaga tabelas antigas do laboratório e recria as tabelas com seus dados. Execute a preparação novamente apenas se quiser reconstruir os dados de exemplo.
 
 ## 📖 Dicionário de dados do Lab 02
 
@@ -386,22 +386,22 @@ LIMIT 3;
 
 ---
 
-# SQL-12 · Avaliação de Conclusão de Módulo — Consultas de vendas
+# SQL-12 · Lab 03 — Consultas de vendas
 
 Avaliação final do módulo de SQL. O cenário é o de um conjunto de dados de vendas armazenado em um banco SQL, com detalhes dos pedidos, dos clientes e dos produtos. A tarefa é analisar esses dados para obter insights sobre o desempenho de vendas, usando todos os conceitos vistos até aqui.
 
 ## 📌 Sobre a avaliação
 
-A avaliação usa o banco **`vendas_lab2_db`**, criado no Lab 02 (SQL-08), com as tabelas `pedidos`, `clientes` e `produtos`. Cada uma das 6 tarefas fica em um arquivo próprio, escrito do zero:
+A avaliação usa o banco **`Lab_SQL_2_db`**, criado no Lab 02 (SQL-08), com as tabelas `pedidos`, `clientes` e `produtos`. Cada uma das 6 tarefas fica em um arquivo próprio, escrito do zero:
 
 | Arquivo | Tarefa |
 |---|---|
-| `Avaliacao_SQL_12/1.sql` | Pedidos de produtos com preço acima de R$ 25 |
-| `Avaliacao_SQL_12/2.sql` | Quantidade total pedida por cliente |
-| `Avaliacao_SQL_12/3.sql` | Total de vendas por produto e classificação da receita |
-| `Avaliacao_SQL_12/4.sql` | Clientes com pelo menos 2 pedidos qualificados em dez/2023 |
-| `Avaliacao_SQL_12/5.sql` | Pedidos com nome do cliente abreviado |
-| `Avaliacao_SQL_12/6.sql` | Quantidade pedida por produto, com nome em minúsculas |
+| `Lab 03/1.sql` | Pedidos de produtos com preço acima de R$ 25 |
+| `Lab 03/2.sql` | Quantidade total pedida por cliente |
+| `Lab 03/3.sql` | Total de vendas por produto e classificação da receita |
+| `Lab 03/4.sql` | Clientes com pelo menos 2 pedidos qualificados em dez/2023 |
+| `Lab 03/5.sql` | Pedidos com nome do cliente abreviado |
+| `Lab 03/6.sql` | Quantidade pedida por produto, com nome em minúsculas |
 
 Os nomes das colunas do resultado seguem exatamente os do resultado esperado, usando apelidos com `AS`.
 
@@ -420,15 +420,15 @@ Os nomes das colunas do resultado seguem exatamente os do resultado esperado, us
 Primeiro, garanta que o banco do Lab 02 existe (execute a Parte 0 do arquivo `Lab_SQL_2`, se necessário). Depois, no **MySQL Command Line Client**:
 
 ```sql
-USE vendas_lab2_db;
-source /caminho/para/Avaliacao_SQL_12/1.sql;
+USE Lab_SQL_2_db;
+source /caminho/para/Lab 03/1.sql;
 ```
 
 Repita o comando `source` para `2.sql` até `6.sql`.
 
 ## 📖 Dicionário de dados
 
-As tabelas e colunas são as mesmas do [Lab 02](#-dicionário-de-dados-do-lab-02). Os apelidos (aliases) usados nos resultados são:
+As tabelas e colunas são as mesmas do [Lab 02](#Lab_SQL_2_db). Os apelidos (aliases) usados nos resultados são:
 
 | Alias | Inglês (nome original) | Uso |
 |---|---|---|
