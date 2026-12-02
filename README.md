@@ -428,7 +428,7 @@ Repita o comando `source` para `2.sql` até `6.sql`.
 
 ## 📖 Dicionário de dados
 
-As tabelas e colunas são as mesmas do [Lab 02](#Lab_SQL_2_db). Os apelidos (aliases) usados nos resultados são:
+As tabelas e colunas são as mesmas do [Lab 02](https://github.com/beatrisAS/Lab-SQL/tree/main/Lab%2002). Os apelidos (aliases) usados nos resultados são:
 
 | Alias | Inglês (nome original) | Uso |
 |---|---|---|
