@@ -1,6 +1,6 @@
 # Laboratórios SQL · Bootcamp de Análise de Dados — Generation Brasil
 
-Repositório com laboratórios de SQL do **Bootcamp de Análise de Dados da Generation Brasil**, feitos em MySQL. Os exercícios praticam consultas, filtros, agregações, agrupamentos e relacionamentos entre tabelas.
+Repositório com laboratórios e avaliação de SQL do **Bootcamp de Análise de Dados da Generation Brasil**, feitos em MySQL. Os exercícios praticam consultas, filtros, agregações, agrupamentos, relacionamentos entre tabelas, classificações com `CASE` e funções de texto.
 
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-consultas-blue)
@@ -16,10 +16,19 @@ Repositório com laboratórios de SQL do **Bootcamp de Análise de Dados da Gene
 │   └── Lab_SQL_1.sql
 ├── Lab 02/
 │   └── Lab_SQL_2.sql
+├── Avaliacao_SQL_12/
+│   ├── 1.sql
+│   ├── 2.sql
+│   ├── 3.sql
+│   ├── 4.sql
+│   ├── 5.sql
+│   └── 6.sql
 └── README.md
 ```
 
 Os arquivos SQL completos incluem a preparação do banco e as tarefas. As consultas deste README servem como referência; nos arquivos de exercício, complete as lacunas antes de executar as tarefas.
+
+A **Avaliação SQL-12** reutiliza o banco `vendas_lab2_db` criado no Lab 02 (SQL-08) e tem **um arquivo por tarefa** (`1.sql` a `6.sql`), cada um contendo apenas a consulta correspondente.
 
 ---
 
@@ -374,6 +383,200 @@ LIMIT 3;
 | John Doe | 500.00 |
 
 > Jane Smith e John Doe têm o mesmo total. `c.nome_cliente ASC` desempata em ordem alfabética; sem esse critério, a ordem entre eles pode variar.
+
+---
+
+# SQL-12 · Avaliação de Conclusão de Módulo — Consultas de vendas
+
+Avaliação final do módulo de SQL. O cenário é o de um conjunto de dados de vendas armazenado em um banco SQL, com detalhes dos pedidos, dos clientes e dos produtos. A tarefa é analisar esses dados para obter insights sobre o desempenho de vendas, usando todos os conceitos vistos até aqui.
+
+## 📌 Sobre a avaliação
+
+A avaliação usa o banco **`vendas_lab2_db`**, criado no Lab 02 (SQL-08), com as tabelas `pedidos`, `clientes` e `produtos`. Cada uma das 6 tarefas fica em um arquivo próprio, escrito do zero:
+
+| Arquivo | Tarefa |
+|---|---|
+| `Avaliacao_SQL_12/1.sql` | Pedidos de produtos com preço acima de R$ 25 |
+| `Avaliacao_SQL_12/2.sql` | Quantidade total pedida por cliente |
+| `Avaliacao_SQL_12/3.sql` | Total de vendas por produto e classificação da receita |
+| `Avaliacao_SQL_12/4.sql` | Clientes com pelo menos 2 pedidos qualificados em dez/2023 |
+| `Avaliacao_SQL_12/5.sql` | Pedidos com nome do cliente abreviado |
+| `Avaliacao_SQL_12/6.sql` | Quantidade pedida por produto, com nome em minúsculas |
+
+Os nomes das colunas do resultado seguem exatamente os do resultado esperado, usando apelidos com `AS`.
+
+## 🎯 Conceitos praticados
+
+- Filtros com `WHERE` e `BETWEEN`
+- `INNER JOIN` entre duas e três tabelas
+- Agregações com `SUM` e `COUNT`
+- Agrupamento com `GROUP BY` e filtro de grupos com `HAVING`
+- Classificação condicional com `CASE WHEN`
+- Funções de texto: `SUBSTRING` e `LOWER`
+- Ordenação com `ORDER BY`
+
+## 🚀 Como executar a Avaliação
+
+Primeiro, garanta que o banco do Lab 02 existe (execute a Parte 0 do arquivo `Lab_SQL_2`, se necessário). Depois, no **MySQL Command Line Client**:
+
+```sql
+USE vendas_lab2_db;
+source /caminho/para/Avaliacao_SQL_12/1.sql;
+```
+
+Repita o comando `source` para `2.sql` até `6.sql`.
+
+## 📖 Dicionário de dados
+
+As tabelas e colunas são as mesmas do [Lab 02](#-dicionário-de-dados-do-lab-02). Os apelidos (aliases) usados nos resultados são:
+
+| Alias | Inglês (nome original) | Uso |
+|---|---|---|
+| `quantidade_total` | `TotalQuantity` | Tarefa 2: soma das quantidades pedidas por cliente, com `SUM`. |
+| `total_vendas` | `TotalSales` | Tarefa 3: soma do valor dos pedidos por produto, com `SUM`. |
+| `categoria_receita` | `RevenueCategory` | Tarefa 3: "Receita Alta" (acima de R$ 300) ou "Receita Baixa", com `CASE`. |
+| `total_pedidos` | `OrderCount` | Tarefa 4: número de pedidos qualificados por cliente, com `COUNT`. |
+| `nome_cliente_abreviado` | `ShortCustomerName` | Tarefa 5: três primeiros caracteres do nome do cliente, com `SUBSTRING`. |
+| `nome_produto_minusculo` | `ProductNameLower` | Tarefa 6: nome do produto em minúsculas, com `LOWER`. |
+| `quantidade_total_pedida` | `TotalQuantityOrdered` | Tarefa 6: soma das quantidades pedidas por produto, com `SUM`. |
+
+Nomes dos produtos nos dados: Produto A (1001, R$ 20,00), Produto B (1002, R$ 30,00), Produto C (1003, R$ 40,00) e Produto D (1004, R$ 50,00).
+
+## 📝 Tarefas da Avaliação
+
+### Tarefa 1
+Obter todos os pedidos de produtos que custam mais de R$ 25, exibindo `id_pedido`, `id_produto`, `quantidade` e `total`.
+
+```sql
+SELECT pedidos.id_pedido, pedidos.id_produto, pedidos.quantidade, pedidos.total
+FROM pedidos
+INNER JOIN produtos ON pedidos.id_produto = produtos.id_produto
+WHERE produtos.preco > 25
+ORDER BY pedidos.id_produto, pedidos.id_pedido;
+```
+
+| id_pedido | id_produto | quantidade | total |
+|---:|---:|---:|---:|
+| 2 | 1002 | 5 | 150.00 |
+| 7 | 1002 | 6 | 180.00 |
+| 4 | 1003 | 8 | 240.00 |
+| 8 | 1003 | 10 | 400.00 |
+| 6 | 1004 | 7 | 350.00 |
+
+### Tarefa 2
+Listar cada cliente e a quantidade total de produtos solicitados, ordenados pela maior quantidade total.
+
+```sql
+SELECT clientes.nome_cliente, SUM(pedidos.quantidade) AS quantidade_total
+FROM pedidos
+INNER JOIN clientes ON pedidos.id_cliente = clientes.id_cliente
+GROUP BY clientes.id_cliente, clientes.nome_cliente
+ORDER BY quantidade_total DESC, clientes.nome_cliente;
+```
+
+| nome_cliente | quantidade_total |
+|---|---:|
+| John Doe | 25 |
+| Alice Brown | 18 |
+| Jane Smith | 12 |
+| Mary Davis | 12 |
+| Bob Johnson | 9 |
+
+> Jane Smith e Mary Davis empatam com 12; `clientes.nome_cliente` desempata em ordem alfabética.
+
+### Tarefa 3
+Exibir o nome de cada produto, seu total de vendas e classificá-lo como "Receita Alta" se o total de vendas exceder R$ 300; caso contrário, "Receita Baixa".
+
+```sql
+SELECT produtos.nome_produto,
+       SUM(pedidos.total) AS total_vendas,
+       CASE
+           WHEN SUM(pedidos.total) > 300 THEN 'Receita Alta'
+           ELSE 'Receita Baixa'
+       END AS categoria_receita
+FROM pedidos
+INNER JOIN produtos ON pedidos.id_produto = produtos.id_produto
+GROUP BY produtos.id_produto, produtos.nome_produto
+ORDER BY produtos.nome_produto;
+```
+
+| nome_produto | total_vendas | categoria_receita |
+|---|---:|---|
+| Produto A | 800.00 | Receita Alta |
+| Produto B | 330.00 | Receita Alta |
+| Produto C | 640.00 | Receita Alta |
+| Produto D | 350.00 | Receita Alta |
+
+### Tarefa 4
+Encontrar clientes que fizeram pelo menos dois pedidos em dezembro de 2023, com cada pedido totalizando mais de R$ 100. Exibir seus nomes e o número de pedidos qualificados.
+
+```sql
+SELECT clientes.nome_cliente, COUNT(pedidos.id_pedido) AS total_pedidos
+FROM pedidos
+INNER JOIN clientes ON pedidos.id_cliente = clientes.id_cliente
+WHERE pedidos.data_pedido BETWEEN '2023-12-01' AND '2023-12-31'
+  AND pedidos.total > 100
+GROUP BY clientes.id_cliente, clientes.nome_cliente
+HAVING COUNT(pedidos.id_pedido) >= 2
+ORDER BY clientes.id_cliente;
+```
+
+| nome_cliente | total_pedidos |
+|---|---:|
+| John Doe | 2 |
+| Jane Smith | 2 |
+| Alice Brown | 2 |
+
+> O `WHERE` filtra os pedidos antes da contagem (só dezembro de 2023 e acima de R$ 100); o `HAVING` mantém apenas os clientes com 2 ou mais pedidos qualificados. Bob Johnson fica de fora porque só um dos pedidos dele passa de R$ 100.
+
+### Tarefa 5
+Listar cada pedido com os três primeiros caracteres do nome do cliente, o nome do produto e o valor total do pedido.
+
+```sql
+SELECT pedidos.id_pedido,
+       SUBSTRING(clientes.nome_cliente, 1, 3) AS nome_cliente_abreviado,
+       produtos.nome_produto,
+       pedidos.total
+FROM pedidos
+INNER JOIN clientes ON pedidos.id_cliente = clientes.id_cliente
+INNER JOIN produtos ON pedidos.id_produto = produtos.id_produto
+ORDER BY produtos.nome_produto, pedidos.id_pedido;
+```
+
+| id_pedido | nome_cliente_abreviado | nome_produto | total |
+|---:|---|---|---:|
+| 1 | Joh | Produto A | 200.00 |
+| 3 | Bob | Produto A | 60.00 |
+| 5 | Joh | Produto A | 300.00 |
+| 9 | Mar | Produto A | 240.00 |
+| 2 | Jan | Produto B | 150.00 |
+| 7 | Bob | Produto B | 180.00 |
+| 4 | Ali | Produto C | 240.00 |
+| 8 | Ali | Produto C | 400.00 |
+| 6 | Jan | Produto D | 350.00 |
+
+### Tarefa 6
+Agrupar os pedidos pelo nome do produto, converter os nomes dos produtos para minúsculas e mostrar a quantidade total pedida para cada produto, ordenando pelo nome do produto.
+
+```sql
+SELECT LOWER(produtos.nome_produto) AS nome_produto_minusculo,
+       SUM(pedidos.quantidade) AS quantidade_total_pedida
+FROM pedidos
+INNER JOIN produtos ON pedidos.id_produto = produtos.id_produto
+GROUP BY produtos.id_produto, produtos.nome_produto
+ORDER BY produtos.nome_produto;
+```
+
+| nome_produto_minusculo | quantidade_total_pedida |
+|---|---:|
+| produto a | 40 |
+| produto b | 11 |
+| produto c | 18 |
+| produto d | 7 |
+
+> Nos arquivos `.sql` da avaliação, as consultas também trazem comentários explicando cada parte.
+
+---
 
 ## 🛠️ Tecnologias
 
